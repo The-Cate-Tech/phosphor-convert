@@ -1,0 +1,55 @@
+# Flatpak manifest for Phosphor Convert.
+#
+#   flatpak install --user flathub org.gnome.Sdk//50 org.gnome.Platform//50 \
+#       org.freedesktop.Sdk.Extension.rust-stable//25.08
+#   flatpak-builder --user --install --force-clean flatpak-build \
+#       build-aux/flatpak/io.github.the_cate_tech.PhosphorConvert.yml
+#   flatpak run io.github.the_cate_tech.PhosphorConvert
+#
+# Bundle to attach to a release:
+#   flatpak-builder --repo=repo --force-clean flatpak-build build-aux/flatpak/io.github.the_cate_tech.PhosphorConvert.yml
+#   flatpak build-bundle repo phosphor-convert-0.1.0.flatpak io.github.the_cate_tech.PhosphorConvert
+#
+# Honest note on the sandbox (DECISIONS D14): Convert runs the HOST's ffmpeg,
+# magick, pandoc and soffice through flatpak-spawn --host, and needs to read
+# and write files anywhere you keep them. With --talk-name=org.freedesktop.Flatpak
+# and --filesystem=host the sandbox protects very little. The Flatpak exists
+# for easy install and updates, not for isolation.
+#
+# Builds offline from the vendored release tarball (make tarballs first), so
+# flatpak-builder needs no network for crates. For Flathub, point the archive
+# source at the release URL with its sha256.
+
+id: io.github.the_cate_tech.PhosphorConvert
+runtime: org.gnome.Platform
+runtime-version: "50"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: phosphor-convert
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  # Read originals and save results next to them, wherever they are.
+  - --filesystem=host
+  # Run the host's conversion engines.
+  - --talk-name=org.freedesktop.Flatpak
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/phosphor-convert/cargo
+    CARGO_TERM_COLOR: never
+
+modules:
+  - name: phosphor-convert
+    buildsystem: simple
+    build-commands:
+      - make CARGO_FLAGS="--frozen --offline"
+      - make install PREFIX=/app
+    sources:
+      - type: archive
+        path: ../../dist/phosphor-convert-0.1.0-vendored.tar.gz

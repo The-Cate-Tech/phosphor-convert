@@ -1,0 +1,21 @@
+Source: phosphor-convert
+Section: utils
+Priority: optional
+Maintainer: Dennis Walter Godowsky <noreply@github.com>
+Build-Depends: debhelper-compat (= 13), pkgconf, libgtk-4-dev (>= 4.14), libadwaita-1-dev (>= 1.5), desktop-file-utils
+Standards-Version: 4.7.0
+Homepage: https://github.com/The-Cate-Tech/phosphor-convert
+Rules-Requires-Root: no
+
+Package: phosphor-convert
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}, hicolor-icon-theme
+Recommends: ffmpeg, imagemagick, pandoc, libheif-examples
+Suggests: libreoffice-writer-nogui
+Description: offline file converter: pick what you want, not a format
+ Phosphor Convert turns videos, audio, pictures and documents into what you
+ need without uploading anything: smaller for email or Discord, plays on any
+ phone, make it a PDF, pull the audio out, iPhone photos to JPG and more.
+ .
+ It runs FFmpeg, ImageMagick, Pandoc, LibreOffice and libheif from your own
+ system and shows every command it runs. No telemetry, no network code.

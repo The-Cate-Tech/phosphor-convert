@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Dennis Walter Godowsky
+# Maintainer: Dennis Walter Godowsky (Cate-Tech)
+pkgname=phosphor-convert
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Offline file converter: pick what you want, not a format (Phosphor suite)"
+arch=('x86_64')
+url="https://github.com/The-Cate-Tech/phosphor-convert"
+license=('GPL-3.0-or-later' 'MIT' 'Apache-2.0')
+depends=('gtk4' 'libadwaita' 'hicolor-icon-theme')
+makedepends=('rust>=1.92' 'cargo' 'pkgconf')
+optdepends=(
+  'ffmpeg: video and audio goals'
+  'imagemagick: picture goals and photo PDFs'
+  'pandoc-cli: Markdown and text to DOCX'
+  'libreoffice-fresh: Word, ODT and RTF to PDF'
+  'libheif: iPhone HEIC photos'
+)
+options=('!lto' '!debug')
+source=("$pkgname-$pkgver-vendored.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver-vendored.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgname-$pkgver"
+  make CARGO_FLAGS="--frozen --offline"
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  cargo test --frozen --offline
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make install DESTDIR="$pkgdir" PREFIX=/usr
+}

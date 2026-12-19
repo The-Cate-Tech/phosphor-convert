@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Phosphor Convert
+GenericName=File Converter
+Comment=Convert videos, audio, pictures and documents offline: pick what you want, not a format
+Exec=phosphor-convert %F
+Icon=io.github.the_cate_tech.PhosphorConvert
+Terminal=false
+Categories=Utility;
+Keywords=convert;converter;video;mp4;mp3;pdf;jpg;heic;docx;compress;shrink;ffmpeg;
+MimeType=video/mp4;video/quicktime;video/x-matroska;video/webm;video/x-msvideo;audio/mpeg;audio/flac;audio/x-wav;audio/ogg;audio/mp4;image/jpeg;image/png;image/webp;image/gif;image/tiff;image/bmp;image/heic;image/heif;application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/msword;application/vnd.oasis.opendocument.text;application/rtf;text/markdown;text/plain;
+StartupNotify=true
+SingleMainWindow=true
+StartupWMClass=io.github.the_cate_tech.PhosphorConvert

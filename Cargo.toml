@@ -1,0 +1,29 @@
+[package]
+name = "phosphor-convert"
+version = "0.1.0"
+edition = "2021"
+authors = ["Dennis Walter Godowsky"]
+license = "GPL-3.0-or-later"
+description = "Goal-first offline file converter for Linux: drag a file in, pick what you want, done. Shows every command it runs."
+repository = "https://github.com/The-Cate-Tech/phosphor-convert"
+readme = "README.md"
+rust-version = "1.92"
+
+[dependencies]
+# GUI. Floors: GTK 4.14 / libadwaita 1.5 (Rocky 10, Debian 13, Arch, Ubuntu 24.04).
+gtk = { package = "gtk4", version = "0.11", features = ["v4_14"] }
+adw = { package = "libadwaita", version = "0.9", features = ["v1_5"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+async-channel = "2"
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

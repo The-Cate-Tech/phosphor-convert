@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["rockylinux/rockylinux:10", "debian:trixie", "archlinux:latest"]
+    container:
+      image: ${{ matrix.image }}
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          . /etc/os-release
+          case " $ID $ID_LIKE " in
+            *" rhel "*|*" fedora "*)
+              dnf -y install epel-release && crb enable
+              dnf -y install rust cargo gcc make gtk4-devel libadwaita-devel ffmpeg-free ImageMagick pandoc libheif-tools util-linux ;;
+            *" debian "*)
+              apt-get update && apt-get -y install curl build-essential pkgconf libgtk-4-dev libadwaita-1-dev ffmpeg imagemagick pandoc libheif-examples util-linux
+              curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+              echo "$HOME/.cargo/bin" >> "$GITHUB_PATH" ;;
+            *" arch "*)
+              pacman -Syu --noconfirm base-devel rust gtk4 libadwaita ffmpeg imagemagick pandoc-cli libheif ;;
+          esac
+      - name: Unit tests
+        run: cargo test --locked
+      - name: Self-test with networking removed
+        run: |
+          cargo build --release --locked
+          unshare -rn ./target/release/phosphor-convert --selftest

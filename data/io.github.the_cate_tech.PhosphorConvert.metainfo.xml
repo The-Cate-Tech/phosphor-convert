@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.the_cate_tech.PhosphorConvert</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Phosphor Convert</name>
+  <summary>Convert files offline by saying what you want</summary>
+  <developer id="io.github.the_cate_tech">
+    <name>Cate-Tech</name>
+  </developer>
+  <description>
+    <p>
+      Drag a file in, pick what you want, done. Phosphor Convert asks what you are
+      trying to do instead of which format you need:
+    </p>
+    <ul>
+      <li>Smaller for email or Discord: a video squeezed under a size limit</li>
+      <li>Plays on any phone</li>
+      <li>Make it a PDF, make it a JPG, shrink for the web</li>
+      <li>Pull the audio out as MP3</li>
+      <li>Word or ODT to PDF, Markdown or text to a Word document</li>
+      <li>iPhone HEIC photos to JPG, and short silent clips for chat</li>
+    </ul>
+    <p>
+      Nothing is uploaded. It runs FFmpeg, ImageMagick, Pandoc, LibreOffice and libheif
+      from your own system and shows every command it runs, so you can learn the
+      terminal by using it. Location and camera data are removed by default.
+      No telemetry, no network code.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.the_cate_tech.PhosphorConvert.desktop</launchable>
+  <url type="homepage">https://github.com/The-Cate-Tech/phosphor-convert</url>
+  <url type="bugtracker">https://github.com/The-Cate-Tech/phosphor-convert/issues</url>
+  <url type="vcs-browser">https://github.com/The-Cate-Tech/phosphor-convert</url>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <releases>
+    <release version="0.1.0" date="2026-12-19">
+      <description>
+        <p>First release: ten goals, a queue with progress and cancel, every command shown, and the Phosphor bus.</p>
+      </description>
+    </release>
+  </releases>
+</component>
