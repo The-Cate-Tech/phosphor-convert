@@ -15,6 +15,7 @@ asking for the goal, not the format. Everything runs offline on your machine.
   H.264 notice that test-encodes instead of trusting the encoder list.
 - Location/camera data removed by default; originals never touched; no
   overwrites; no half-written files.
+- The suite's icon look: dark Phosphor tile, two arrows around a file, "Convert" in phosphor green.
 - Phosphor bus (off by default): probe, presets, propose_job, queue_status.
 - `--run`, `--dry-run`, `--check-engines`, `--selftest`, `--tool-schema`.
 

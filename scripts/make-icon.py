@@ -3,8 +3,9 @@
 # Copyright (C) 2026 Dennis Walter Godowsky
 """Writes the Phosphor Convert icon.
 
-Design (Dennis, 2026-12-19): two black arrows chasing each other's tails in a
-circle, white accent lines on their edges, a small black file in the centre,
+Design (Dennis, 2026-12-19; dark tile added 2026-12-21): on the suite's dark
+Phosphor tile, two black arrows chasing each other's tails in a
+circle, light-grey accent lines on their edges, a small black file in the centre,
 and the word "Convert" in Phosphor green across the middle. At 16-32 px the
 word is dropped and the file shape keeps it from reading as "refresh".
 
@@ -111,18 +112,25 @@ def svg(font_path, with_word=True):
       <stop offset="0.55" stop-color="#14171d"/>
       <stop offset="1" stop-color="#0b0d10"/>
     </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1e27"/>
+      <stop offset="1" stop-color="#0b0d10"/>
+    </linearGradient>
     <linearGradient id="doc" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1b1f27"/>
       <stop offset="1" stop-color="#0b0d10"/>
     </linearGradient>
   </defs>
-  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="2.6" stroke-linejoin="round">
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#tile)"/>
+  <g transform="translate(128 128) scale(0.86) translate(-128 -128)">
+  <g stroke="#c9ced8" stroke-opacity="0.75" stroke-width="2.6" stroke-linejoin="round">
     <path d="{a1}" fill="url(#arc)"/>
     <path d="{a2}" fill="url(#arc)"/>
   </g>
-  <path d="{body}" fill="url(#doc)" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2.6" stroke-linejoin="round"/>
-  <path d="{fold}" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2.6" stroke-linejoin="round"/>
-  <g fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round">{lines}</g>{word}
+  <path d="{body}" fill="url(#doc)" stroke="#c9ced8" stroke-opacity="0.85" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="{fold}" fill="none" stroke="#c9ced8" stroke-opacity="0.85" stroke-width="2.6" stroke-linejoin="round"/>
+  <g fill="none" stroke="#c9ced8" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round">{lines}</g>{word}
+  </g>
 </svg>
 '''
 
