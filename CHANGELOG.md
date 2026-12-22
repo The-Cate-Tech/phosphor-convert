@@ -1,8 +1,9 @@
 # Changelog
 
-## 0.1.0 — 2026-12-19
+## 0.1.0 — 2026-12-21
 
-First release.
+First release. Phosphor Convert turns a file into what you need it to be by
+asking for the goal, not the format. Everything runs offline on your machine.
 
 - Ten goals: smaller for email/Discord, plays on any phone, make it a PDF,
   pull the audio out (MP3), make it a JPG, shrink for the web, Word/ODT to PDF,
@@ -16,4 +17,12 @@ First release.
   overwrites; no half-written files.
 - Phosphor bus (off by default): probe, presets, propose_job, queue_status.
 - `--run`, `--dry-run`, `--check-engines`, `--selftest`, `--tool-schema`.
-- Packages: AppImage, RPM (el10), .deb, Arch, Flatpak manifest, tarballs.
+
+**Downloads on this release**
+- **AppImage**: one file, runs on most distros.
+- **RPM** for Rocky/RHEL 10, plus the source RPM.
+- **Flatpak** bundle.
+- Source tarballs (plain, and vendored for offline builds).
+
+Debian/Ubuntu and Arch users build their own package from `packaging/debian`
+and `packaging/arch` in the source; those aren't attached as downloads yet.
