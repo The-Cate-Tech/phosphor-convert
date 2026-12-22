@@ -51,7 +51,9 @@ the first that works. On Petra, NVENC should work with the stock EPEL FFmpeg.
 Engines dialog explains why and shows the commands. On Rocky 10 the RPM
 Fusion route was run end to end in a clean Rocky 10.3 container on 2026-12-19:
 release package from mirrors.rpmfusion.org, `dnf install --allowerasing ffmpeg`,
-libx264 then encodes. Convert never runs these itself.
+libx264 then encodes. Convert never runs these itself. Changed 2026-12-22: the
+commands now install `rpmfusion-free-release` from Rocky's signed extras repository,
+so nothing skips the signature check. The new route has not been rerun end to end.
 
 **D11 — Photo PDFs are written by Convert.** ImageMagick writes PDF through
 Ghostscript, and Debian/Ubuntu's ImageMagick policy blocks PDF. Wrapping a JPEG

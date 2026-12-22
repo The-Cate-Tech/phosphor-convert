@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The RPM Fusion instructions no longer skip the package signature check.
+
 ## 0.1.0 — 2026-12-21
 
 First release. Phosphor Convert turns a file into what you need it to be by

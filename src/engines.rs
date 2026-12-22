@@ -452,8 +452,10 @@ pub fn h264_notice(d: Distro) -> String {
         Distro::El => "On Rocky/RHEL 10, the EPEL build (ffmpeg-free) leaves out x264 for patent reasons. \
 With an NVIDIA card and its driver installed, its encoder (NVENC) works with ffmpeg-free and this notice goes away. \
 Otherwise, RPM Fusion's full FFmpeg replaces it:\n\
-sudo dnf install --nogpgcheck https://mirrors.rpmfusion.org/free/el/rpmfusion-free-release-10.noarch.rpm\n\
-sudo dnf install --allowerasing ffmpeg",
+sudo dnf install epel-release\n\
+sudo dnf install rpmfusion-free-release\n\
+sudo dnf install --allowerasing ffmpeg\n\
+(On RHEL, set up RPM Fusion from rpmfusion.org/Configuration instead of the second command.)",
         Distro::Fedora => "Fedora's ffmpeg-free leaves out H.264. Either enable Cisco's OpenH264 \
 (sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1 && sudo dnf install openh264), \
 or swap to RPM Fusion's full FFmpeg (sudo dnf install --allowerasing ffmpeg after enabling RPM Fusion Free).",

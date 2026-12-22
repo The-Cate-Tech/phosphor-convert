@@ -69,9 +69,13 @@ GPU (NVENC works). For x264, RPM Fusion's full FFmpeg replaces it (your
 choice, for patent reasons it isn't in EPEL):
 
 ```sh
-sudo dnf install --nogpgcheck https://mirrors.rpmfusion.org/free/el/rpmfusion-free-release-10.noarch.rpm
+sudo dnf install epel-release
+sudo dnf install rpmfusion-free-release
 sudo dnf install --allowerasing ffmpeg
 ```
+
+Rocky carries and signs the `rpmfusion-free-release` package itself. On RHEL, follow
+[RPM Fusion's own instructions](https://rpmfusion.org/Configuration) for that step.
 
 Debian / Ubuntu: `sudo apt install ffmpeg imagemagick pandoc libheif-examples libreoffice-writer-nogui`
 Arch: `sudo pacman -S ffmpeg imagemagick pandoc-cli libheif libreoffice-fresh`
