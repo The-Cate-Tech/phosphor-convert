@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The RPM Fusion instructions no longer skip the package signature check.
+- Store listing: shorter summary, brand colours and pictures.
 
 ## 0.1.0 — 2026-12-21
 
