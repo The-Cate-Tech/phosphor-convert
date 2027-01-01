@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Dennis Walter Godowsky
 # Maintainer: Dennis Walter Godowsky (Cate-Tech)
 pkgname=phosphor-convert
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Offline file converter: pick what you want, not a format (Phosphor suite)"
 arch=('x86_64')

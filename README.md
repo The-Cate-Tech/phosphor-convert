@@ -51,10 +51,10 @@ Grab a package from the [latest release](https://github.com/The-Cate-Tech/phosph
 
 | You run | Get |
 |---|---|
-| Rocky / RHEL / Alma 10, Fedora | `phosphor-convert-0.1.0-1.el10.x86_64.rpm` |
-| Debian 13, Ubuntu 24.04+ | `phosphor-convert_0.1.0_amd64.deb` |
-| Arch | `phosphor-convert-0.1.0-1-x86_64.pkg.tar.zst` or `packaging/arch/PKGBUILD` |
-| Anything else | `Phosphor-Convert-0.1.0-x86_64.AppImage` |
+| Rocky / RHEL / Alma 10, Fedora | `phosphor-convert-0.1.1-1.el10.x86_64.rpm` |
+| Debian 13, Ubuntu 24.04+ | `phosphor-convert_0.1.1_amd64.deb` |
+| Arch | `phosphor-convert-0.1.1-1-x86_64.pkg.tar.zst` or `packaging/arch/PKGBUILD` |
+| Anything else | `Phosphor-Convert-0.1.1-x86_64.AppImage` |
 
 Then install the engines you want. On Rocky / RHEL 10:
 
@@ -109,6 +109,10 @@ sudo make install            # or: make install PREFIX=~/.local
 ```
 
 Packaging notes: [packaging/README.md](packaging/README.md).
+
+## AI assistance
+
+Written with AI assistance (Claude, by Anthropic). Dennis Godowsky decides what it does and answers for it. Details: [AI-POLICY.md](AI-POLICY.md).
 
 ## Licence
 

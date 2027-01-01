@@ -3,12 +3,12 @@
 #
 # RPM for RHEL 10 / Rocky 10 / AlmaLinux 10 and Fedora (Copr-ready).
 # Built offline from the vendored tarball, which carries this spec:
-#   rpmbuild -ta phosphor-convert-0.1.0-vendored.tar.gz
+#   rpmbuild -ta phosphor-convert-0.1.1-vendored.tar.gz
 %global debug_package %{nil}
 %global app_id io.github.the_cate_tech.PhosphorConvert
 
 Name:           phosphor-convert
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Offline file converter: pick what you want, not a format
 # The binary also contains MIT/Apache-2.0 Rust crates; see THIRD-PARTY.md.
@@ -67,5 +67,8 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/%{app_id}.meta
 %{_datadir}/icons/hicolor/*/apps/%{app_id}.*
 
 %changelog
+* Fri Jan 01 2027 Dennis Walter Godowsky <328848235+The-Cate-Tech@users.noreply.github.com> - 0.1.1-1
+- The RPM Fusion instructions keep the package signature check on
+
 * Sat Dec 19 2026 Dennis Walter Godowsky - 0.1.0-1
 - First release

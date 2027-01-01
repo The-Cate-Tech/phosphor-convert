@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 — 2027-01-01
 
 - The RPM Fusion instructions no longer skip the package signature check.
 - Store listing: shorter summary, brand colours and pictures.

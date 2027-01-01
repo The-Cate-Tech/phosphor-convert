@@ -1,3 +1,10 @@
+phosphor-convert (0.1.1) unstable; urgency=medium
+
+  * The RPM Fusion instructions keep the package signature check on.
+  * Shorter store listing.
+
+ -- Dennis Walter Godowsky <noreply@github.com>  Fri, 01 Jan 2027 00:30:00 -0500
+
 phosphor-convert (0.1.0) unstable; urgency=medium
 
   * First release.
